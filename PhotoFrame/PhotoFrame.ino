@@ -1,50 +1,56 @@
 /**
- * Photo Frame — based on Waveshare ESP32-S3-LCD-1.47 LCD_Image demo
- * Shows root-directory .png files from the TF card every 5 seconds.
- * RGB LED holds one random static color per photo.
+ * Mini Photo Frame — Waveshare ESP32-S3-LCD-1.47
  *
- * Board: Waveshare ESP32-S3-LCD-1.47
- *   USB CDC On Boot: Enabled
+ * Slideshow from SD card + WiFi config portal.
+ * Hold BOOT button 3 seconds to open settings / upload page.
+ *
+ * WiFi AP:  MiniPhotoFrame  /  password: photoframe
+ * Web UI:   http://192.168.4.1
  */
 
 #include "SD_Card.h"
 #include "Display_ST7789.h"
 #include "LCD_Image.h"
 #include "RGB_lamp.h"
+#include "Settings.h"
+#include "WebConfig.h"
 
-// Image_Next_Loop ticks once per loop; with delay(5) → 1000 ≈ 5 seconds
-static const uint32_t SLIDE_TICKS = 1000;
-
-// true  = shuffle photos (no immediate repeat when possible)
-// false = play in SD directory order
-bool RANDOM_ORDER = true;
-
-void setup()
-{
+void setup() {
   Serial.begin(115200);
   delay(200);
-  Serial.println("PhotoFrame (Waveshare LCD_Image)");
-  Serial.printf("RANDOM_ORDER = %s\n", RANDOM_ORDER ? "true" : "false");
+  Serial.println("\nMini Photo Frame");
+  Serial.println("Hold BOOT 3s for WiFi config");
+  Serial.println("  WiFi: esp32 mini frame (no password)");
+  Serial.println("  URL:  http://192.168.4.1");
 
   randomSeed(esp_random());
+  Settings_Load();
+  BootButton_Init();
 
   Flash_test();
   SD_Init();
   LCD_Init();
   Set_Backlight(90);
 
-  // First photo: random index if enabled, otherwise start at 0
   Search_Image("/", ".png");
   if (Image_CNT == 0) {
-    Serial.println("No PNGs found");
-    return;
+    Serial.println("No PNGs on SD — use WiFi upload (hold BOOT 3s)");
+    Apply_Photo_Led_Color();
+  } else {
+    FrameSettings &s = Settings_Get();
+    Now_Image = s.randomOrder ? (uint16_t)random(0, Image_CNT) : 0;
+    Display_Image("/", ".png", Now_Image);
+    Image_Slideshow_ResetTimer();
   }
-  Now_Image = RANDOM_ORDER ? (uint16_t)random(0, Image_CNT) : 0;
-  Display_Image("/", ".png", Now_Image);
 }
 
-void loop()
-{
-  Image_Next_Loop("/", ".png", SLIDE_TICKS);
+void loop() {
+  BootButton_Update();
+  WebConfig_Loop();
+
+  if (!WebConfig_IsActive()) {
+    Image_Slideshow_Tick("/", ".png");
+  }
+
   delay(5);
 }

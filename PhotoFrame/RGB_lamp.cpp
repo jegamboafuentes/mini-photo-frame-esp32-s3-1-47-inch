@@ -1,4 +1,5 @@
 #include "RGB_lamp.h"
+#include "Settings.h"
 
 uint16_t Time = 0;
 uint16_t Number = 0;
@@ -49,9 +50,32 @@ void RGB_Lamp_Loop(uint16_t Waiting)
 
 void Set_Random_Color(void)
 {
-  // Keep brightness decent so the LED is clearly visible
   uint8_t r = (uint8_t)random(32, 256);
   uint8_t g = (uint8_t)random(32, 256);
   uint8_t b = (uint8_t)random(32, 256);
+  Set_Color(r, g, b);
+}
+
+static void applyIntensity(uint8_t &r, uint8_t &g, uint8_t &b, uint8_t intensityPct)
+{
+  r = (uint8_t)((uint16_t)r * intensityPct / 100);
+  g = (uint8_t)((uint16_t)g * intensityPct / 100);
+  b = (uint8_t)((uint16_t)b * intensityPct / 100);
+}
+
+void Apply_Photo_Led_Color(void)
+{
+  FrameSettings &s = Settings_Get();
+  uint8_t r, g, b;
+  if (s.ledRandomColor) {
+    r = (uint8_t)random(32, 256);
+    g = (uint8_t)random(32, 256);
+    b = (uint8_t)random(32, 256);
+  } else {
+    r = s.ledR;
+    g = s.ledG;
+    b = s.ledB;
+  }
+  applyIntensity(r, g, b, s.ledIntensity);
   Set_Color(r, g, b);
 }

@@ -1,6 +1,7 @@
 #include "LCD_Image.h"
 #include "RGB_lamp.h"
-  
+#include "Settings.h"
+
 PNG png;
 File Image_file;
 
@@ -105,7 +106,7 @@ void Display_Image(const char* directory, const char* fileExtension, uint16_t ID
     }
     const char* filePathCStr = FilePath.c_str();
     printf("Show  : %s \r\n", filePathCStr);
-    Set_Random_Color();
+    Apply_Photo_Led_Color();
     Show_Image(filePathCStr);
   }
   else
@@ -119,7 +120,7 @@ uint16_t Pick_Next_Image_Index(void)
   if (Image_CNT == 0) {
     return 0;
   }
-  if (!RANDOM_ORDER || Image_CNT == 1) {
+  if (!Settings_Get().randomOrder || Image_CNT == 1) {
     uint16_t next = Now_Image + 1;
     if (next >= Image_CNT) {
       next = 0;
@@ -135,25 +136,26 @@ uint16_t Pick_Next_Image_Index(void)
   return next;
 }
 
-void Image_Next(const char* directory, const char* fileExtension)
-{
-  if(!digitalRead(BOOT_KEY_PIN)){ 
-    while(!digitalRead(BOOT_KEY_PIN));
-    // Ensure count is known before picking
-    Search_Image(directory, fileExtension);
-    Now_Image = Pick_Next_Image_Index();
-    Display_Image(directory,fileExtension,Now_Image);
-  }
+static unsigned long slideshowLastMs = 0;
+
+void Image_Slideshow_ResetTimer(void) {
+  slideshowLastMs = millis();
 }
-void Image_Next_Loop(const char* directory, const char* fileExtension,uint32_t NextTime)
-{
-  static uint32_t NextTime_Now=0;
-  NextTime_Now++;
-  if(NextTime_Now == NextTime)
-  {
-    NextTime_Now = 0;
+
+void Image_Slideshow_Tick(const char *directory, const char *fileExtension) {
+  uint32_t interval = Settings_GetSlideIntervalMs();
+  unsigned long now = millis();
+  if (slideshowLastMs == 0) {
+    slideshowLastMs = now;
+    return;
+  }
+  if (now - slideshowLastMs >= interval) {
+    slideshowLastMs = now;
     Search_Image(directory, fileExtension);
+    if (Image_CNT == 0) {
+      return;
+    }
     Now_Image = Pick_Next_Image_Index();
-    Display_Image(directory,fileExtension,Now_Image);
+    Display_Image(directory, fileExtension, Now_Image);
   }
 }
