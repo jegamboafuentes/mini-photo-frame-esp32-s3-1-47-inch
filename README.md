@@ -5,6 +5,9 @@ A digital photo frame firmware for the **Waveshare ESP32-S3-LCD-1.47** developme
 **Product:** [Waveshare ESP32-S3-LCD-1.47](https://www.waveshare.com/esp32-s3-lcd-1.47.htm)  
 **Wiki / docs:** [Waveshare Wiki — ESP32-S3-LCD-1.47](https://www.waveshare.com/wiki/ESP32-S3-LCD-1.47)
 
+<img src="https://github.com/jegamboafuentes/mini-photo-frame-esp32-s3-1-47-inch/blob/main/productImages/IMG_9430.jpeg?raw=true" alt="photoframe picture" width="50%">
+
+
 ---
 
 ## Features
@@ -15,6 +18,8 @@ A digital photo frame firmware for the **Waveshare ESP32-S3-LCD-1.47** developme
 - **5 seconds** per photo by default (configurable 1–120 s from the web UI)
 - **Random or sequential** photo order
 - Non-blocking slideshow loop using `millis()`
+
+![photoframe picture](https://github.com/jegamboafuentes/mini-photo-frame-esp32-s3-1-47-inch/blob/main/productImages/GIF-2026-08-28-14-47-17.gif?raw=true)
 
 ### RGB LED
 
@@ -55,6 +60,19 @@ Settings are saved in flash (NVS) and persist across reboots. The gallery refres
 
 **Credits on the config page:**  
 Developed by [Metaverse Professional](https://metaverseprofessional.tech/) · Author [Enrique Gamboa](https://enriquegamboa.info/)
+
+<table>
+  <tr>
+    <th><b>Slideshow & LED Settings</b></th>
+    <th><b>Upload Interface</b></th>
+    <th><b>Device Photo Manager</b></th>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/jegamboafuentes/mini-photo-frame-esp32-s3-1-47-inch/blob/main/productImages/IMG_9483.PNG?raw=true" alt="Slideshow and LED settings screen" width="100%"></td>
+    <td><img src="https://github.com/jegamboafuentes/mini-photo-frame-esp32-s3-1-47-inch/blob/main/productImages/IMG_9485.PNG?raw=true" alt="Upload options screen" width="100%"></td>
+    <td><img src="https://github.com/jegamboafuentes/mini-photo-frame-esp32-s3-1-47-inch/blob/main/productImages/IMG_9487.PNG?raw=true" alt="Photos on device list screen" width="100%"></td>
+  </tr>
+</table>
 
 ### Desktop workflow
 
