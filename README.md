@@ -2,8 +2,11 @@
 
 A digital photo frame firmware for the **Waveshare ESP32-S3-LCD-1.47** development board. It reads `.png` images from a microSD card and displays them on the built-in **172×320** IPS screen, with configurable RGB LED lighting and a phone-friendly WiFi config portal.
 
+**Medium article about this project:** [Medium Post](https://medium.com/@jegamboafuentes/from-prompt-to-prototype-building-an-esp32-smart-photo-frame-with-cursor-ide-62b48bfcf4b9)
+
 **Product:** [Waveshare ESP32-S3-LCD-1.47](https://www.waveshare.com/esp32-s3-lcd-1.47.htm)  
 **Wiki / docs:** [Waveshare Wiki — ESP32-S3-LCD-1.47](https://www.waveshare.com/wiki/ESP32-S3-LCD-1.47)
+
 
 <img src="https://github.com/jegamboafuentes/mini-photo-frame-esp32-s3-1-47-inch/blob/main/productImages/IMG_9430.jpeg?raw=true" alt="photoframe picture" width="50%">
 
