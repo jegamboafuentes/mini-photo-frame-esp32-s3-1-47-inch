@@ -61,6 +61,7 @@ From [http://192.168.4.1](http://192.168.4.1) you can:
 
 Settings are saved in flash (NVS) and persist across reboots. The gallery refreshes automatically after uploads and deletions.
 
+
 **Credits on the config page:**  
 Developed by [Metaverse Professional](https://metaverseprofessional.tech/) · Author [Enrique Gamboa](https://enriquegamboa.info/)
 
@@ -262,6 +263,8 @@ Edit `PhotoFrame/PhotoFrame.ino` only for boot/backlight behavior; slideshow and
 ```
 
 Based on Waveshare’s official **LCD_Image** Arduino demo, extended with WiFi config, photo gallery, NVS settings, random/sequential order, LED control, and the Python resize/sync workflow.
+
+![photoframe picture](https://github.com/jegamboafuentes/mini-photo-frame-esp32-s3-1-47-inch/blob/main/productImages/Codex%20Image%20Aug%2031,%202026,%2011_13_59%20AM.png?raw=true)
 
 ---
 
